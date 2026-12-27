@@ -1,35 +1,19 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useMemo } from 'react'
+import { Poster } from './components/Poster'
+import { resolverInvitacion } from './config/invitacion'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const datos = useMemo(
+    () => resolverInvitacion(new URLSearchParams(window.location.search)),
+    [],
+  )
 
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <main className="stage">
+      <article className="card" aria-label="Invitación a la inauguración">
+        <div className="card__fondo" aria-hidden="true" />
+        <Poster datos={datos} />
+      </article>
+    </main>
   )
 }
-
-export default App

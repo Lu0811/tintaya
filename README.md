@@ -1,21 +1,58 @@
-# React + TypeScript + Vite
+# Invitación digital — TINTAYA, Nueva Sede 2026
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Invitación vertical 9:16 (pensada para celular) que en escritorio se muestra como una tarjeta enmarcada. Hecha con Vite + React + TypeScript.
 
-While this project uses React, Vite supports many popular JS frameworks. [See all the supported frameworks](https://vitejs.dev/guide/#scaffolding-your-first-vite-project).
+## Editar los datos de la invitación
 
-## Deploy Your Own
+Todo el texto variable vive en un solo archivo:
 
-Deploy your own Vite project with Vercel.
+```
+src/config/invitacion.ts
+```
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/framework-boilerplates/vite-react&template=vite-react)
+```ts
+export const INVITACION: DatosInvitacion = {
+  marca: { nombre: 'TINTAYA', rubro: 'VIDRIOS Y ALUMINIOS' },
+  evento: { antetitulo: 'INAUGURACIÓN - 2026', titulo: 'NUEVA SEDE' },
+  invitado: {
+    nombre: 'MIGUEL ROSAS VALDIVIA',
+    empresa: 'IMPORTACIONES Y SERVICIOS SAN ISIDRO E.I.R.L.',
+  },
+  agradecimiento: {
+    titulo: 'Gracias por confiar en nosotros',
+    frase: 'este nuevo comienzo tambien es tuyo',
+  },
+  boton: 'Celebremos juntos',
+}
+```
 
-_Live Example: https://vite-react-example.vercel.app_
+Cambia `invitado.nombre` y `invitado.empresa` y guarda: la vista se actualiza sola. Los textos largos se acomodan solos (el nombre y la empresa pueden ocupar dos líneas).
 
-### Deploying From Your Terminal
+## Invitaciones personalizadas por enlace
 
-You can deploy your new Vite project with a single command from your terminal using [Vercel CLI](https://vercel.com/download):
+Sin tocar código también se puede personalizar desde la URL:
+
+```
+/?nombre=ANA%20TORRES%20DE%20LA%20CRUZ&empresa=CONSTRUCTORA%20ANDINA%20S.A.C.
+```
+
+- `nombre` → reemplaza al invitado.
+- `empresa` → reemplaza a la empresa.
+- Si un parámetro falta o está vacío, se usa el valor de `src/config/invitacion.ts`.
+
+## Recursos
+
+- `public/logo-tintaya.png` — logotipo (fondo transparente).
+- `public/sede-tintaya.png` — fachada de la nueva sede (fondo integrado con transparencia).
+- `public/patron-t.png` — patrón tenue del monograma usado en el fondo.
+
+## Comandos
 
 ```shell
-$ vercel
+pnpm install
+pnpm dev       # desarrollo
+pnpm build     # build de producción
+pnpm preview   # sirve el build
 ```
+
+El botón «Celebremos juntos» lanza una lluvia de confeti con los colores de la marca (se omite si el dispositivo pide movimiento reducido).

@@ -1,68 +1,304 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --petroleo: #2d5f7a;
+  --petroleo-profundo: #1c4661;
+  --tinta: #1d4665;
+  --pizarra: #5f8c9c;
+  --azulado: #2b5876;
+  --vino: #7a181e;
+  --vino-noche: #611219;
+  --papel: #f8fbfd;
+  --blanco: #ffffff;
+  --hielo: #e2edf3;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --fuente-base: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  --fuente-display: 'Anton', 'Arial Narrow', 'Impact', sans-serif;
 
+  color-scheme: light;
+  font-family: var(--fuente-base);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-a:hover {
-  color: #535bf2;
+
+html {
+  background: #e9f1f6;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
+  color: var(--tinta);
+}
+
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Escenario ---------- */
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 44% at 100% 0%, rgba(184, 203, 219, 0.95) 0%, rgba(197, 213, 227, 0.5) 46%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(52% 40% at 0% 0%, rgba(213, 226, 236, 0.85) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(62% 44% at 0% 100%, rgba(205, 219, 231, 0.9) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(66% 46% at 100% 100%, rgba(193, 208, 221, 0.95) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(86% 58% at 58% 40%, var(--blanco) 0%, var(--blanco) 46%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(#f7fafc, #f7fafc);
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/patron-t.png') repeat -6% -2%;
+  background-size: min(42vw, 202px) auto;
+  opacity: 0.06;
+  -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
+  mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
+  pointer-events: none;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
+/* ---------- Tarjeta / invitación ---------- */
+
+.card {
+  position: relative;
+  display: flex;
+  width: min(100vw, 480px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  container-type: inline-size;
+}
+
+.card__fondo {
+  display: none;
+}
+
+.poster {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5cqw;
+  text-align: center;
+}
+
+.poster__marca {
+  display: flex;
+  justify-content: center;
+}
+
+.poster__logo {
+  width: auto;
+  height: 18.6cqw;
+}
+
+.poster__antetitulo {
+  margin-top: 5.48cqw;
+  color: var(--azulado);
+  font-size: 3.68cqw;
+  font-weight: 300;
+  letter-spacing: 0.012em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.poster__titulo {
+  margin-top: 0.88cqw;
+  color: var(--pizarra);
+  font-family: var(--fuente-display);
+  font-size: 15.6cqw;
+  font-weight: 400;
+  letter-spacing: 0.022em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.poster__foto {
+  width: 67.6cqw;
+  margin-top: 2.2cqw;
+}
+
+.poster__foto img {
+  width: 100%;
+}
+
+.poster__invitado {
+  padding-top: 1.4cqw;
+}
+
+.poster__nombre {
+  color: var(--tinta);
+  font-size: 5.22cqw;
+  font-weight: 700;
+  letter-spacing: 0.002em;
+  line-height: 1.16;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.poster__empresa {
+  margin-top: 1.53cqw;
+  color: var(--azulado);
+  font-size: 3.16cqw;
+  font-weight: 400;
+  letter-spacing: 0.006em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.poster__linea {
+  width: 73.4cqw;
+  height: 0;
+  margin: 3.14cqw 0 0;
+  border: 0;
+  border-top: 0.22cqw solid var(--petroleo);
+  opacity: 0.92;
+}
+
+.poster__gracias {
+  margin-top: 2.56cqw;
+  color: var(--tinta);
+  font-size: 3.62cqw;
+  font-weight: 700;
+  letter-spacing: 0.004em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.poster__frase {
+  margin-top: 0.15cqw;
+  color: var(--azulado);
+  font-size: 3.5cqw;
+  font-weight: 400;
+  letter-spacing: 0.006em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.poster__boton {
+  display: grid;
+  place-items: center;
+  width: 44.4cqw;
+  height: 14.4cqw;
+  margin-top: 4.7cqw;
+  padding: 0 2cqw;
+  border: 0;
+  border-radius: 3.6cqw;
+  background: var(--vino);
+  box-shadow: 0 1.6cqw 3.2cqw -1cqw rgba(122, 24, 30, 0.38);
+  color: var(--blanco);
   font-family: inherit;
-  background-color: #1a1a1a;
+  font-size: 3.7cqw;
+  font-weight: 400;
+  letter-spacing: 0.008em;
+  line-height: 1;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.poster__boton:hover {
+  background: var(--vino-noche);
+  box-shadow: 0 2.2cqw 3.8cqw -1.2cqw rgba(97, 18, 25, 0.48);
+  transform: translateY(-0.35cqw);
+}
+
+.poster__boton:active {
+  transform: translateY(0.1cqw) scale(0.985);
+}
+
+.poster__boton:focus-visible {
+  outline: 0.55cqw solid var(--petroleo);
+  outline-offset: 0.9cqw;
+}
+
+/* ---------- Escritorio: invitación enmarcada ---------- */
+
+@media (min-width: 760px) and (min-height: 560px) {
+  .stage {
+    --aire: clamp(20px, 4vmin, 48px);
+    padding: var(--aire);
+    background: radial-gradient(95% 78% at 50% -12%, #37708f 0%, #1e4a66 46%, #0f2739 100%);
   }
-  a:hover {
-    color: #747bff;
+
+  .stage::before {
+    background-size: 30vmin auto;
+    background-position: -3vmin -4vmin;
+    opacity: 0.09;
+    -webkit-mask-image: radial-gradient(62% 62% at 50% 50%, rgba(0, 0, 0, 0) 0%, #000 100%);
+    mask-image: radial-gradient(62% 62% at 50% 50%, rgba(0, 0, 0, 0) 0%, #000 100%);
   }
-  button {
-    background-color: #f9f9f9;
+
+  .card {
+    width: min(430px, calc((100dvh - var(--aire) * 2) * 9 / 16));
+    min-height: 0;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 28px;
+    box-shadow:
+      0 46px 90px -30px rgba(3, 18, 30, 0.72),
+      0 12px 28px -16px rgba(3, 18, 30, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+
+  .card__fondo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 44% at 100% 0%, rgba(184, 203, 219, 0.95) 0%, rgba(197, 213, 227, 0.5) 46%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(52% 40% at 0% 0%, rgba(213, 226, 236, 0.85) 0%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(62% 44% at 0% 100%, rgba(205, 219, 231, 0.9) 0%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(66% 46% at 100% 100%, rgba(193, 208, 221, 0.95) 0%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(86% 58% at 58% 40%, var(--blanco) 0%, var(--blanco) 46%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(#f7fafc, #f7fafc);
+  }
+
+  .card__fondo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/patron-t.png') repeat -6% -2%;
+    background-size: 42cqw auto;
+    opacity: 0.075;
+    -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
+    mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
+  }
+
+  .poster {
+    justify-content: flex-start;
+    padding: 14.7cqw 5cqw 12.5cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster__boton {
+    transition: none;
   }
 }
