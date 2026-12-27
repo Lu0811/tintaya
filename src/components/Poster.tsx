@@ -1,16 +1,16 @@
 import type { DatosInvitacion } from '../config/invitacion'
-import { celebrar } from '../lib/confeti'
 
 interface Props {
   datos: DatosInvitacion
+  alCelebrar: (origen: { x: number; y: number }) => void
 }
 
-export function Poster({ datos }: Props) {
+export function Poster({ datos, alCelebrar }: Props) {
   const { marca, evento, invitado, agradecimiento, boton } = datos
 
-  const alCelebrar = (eventoClick: React.MouseEvent<HTMLButtonElement>) => {
+  const alPulsar = (eventoClick: React.MouseEvent<HTMLButtonElement>) => {
     const rect = eventoClick.currentTarget.getBoundingClientRect()
-    celebrar({
+    alCelebrar({
       x: rect.left + rect.width / 2,
       y: rect.top + rect.height / 2,
     })
@@ -50,7 +50,7 @@ export function Poster({ datos }: Props) {
       <p className="poster__gracias">{agradecimiento.titulo}</p>
       <p className="poster__frase">{agradecimiento.frase}</p>
 
-      <button type="button" className="poster__boton" onClick={alCelebrar}>
+      <button type="button" className="poster__boton" onClick={alPulsar}>
         {boton}
       </button>
     </div>

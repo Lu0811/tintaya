@@ -1,18 +1,64 @@
-import { useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Poster } from './components/Poster'
+import { Resumen } from './components/Resumen'
 import { resolverInvitacion } from './config/invitacion'
+import { celebrar } from './lib/confeti'
+
+type Vista = 'portada' | 'resumen'
 
 export default function App() {
   const datos = useMemo(
     () => resolverInvitacion(new URLSearchParams(window.location.search)),
     [],
   )
+  const [vista, setVista] = useState<Vista>('portada')
+  const pantalla = useRef<HTMLDivElement>(null)
+  const temporizador = useRef<number | null>(null)
+  const vistaInicial = useRef(true)
+
+  useEffect(
+    () => () => {
+      if (temporizador.current !== null) window.clearTimeout(temporizador.current)
+    },
+    [],
+  )
+
+  useEffect(() => {
+    if (vistaInicial.current) {
+      vistaInicial.current = false
+      return
+    }
+    pantalla.current?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [vista])
+
+  const alCelebrar = useCallback((origen: { x: number; y: number }) => {
+    celebrar(origen)
+    if (temporizador.current !== null) window.clearTimeout(temporizador.current)
+    temporizador.current = window.setTimeout(() => setVista('resumen'), 380)
+  }, [])
+
+  const enResumen = vista === 'resumen'
 
   return (
-    <main className="stage">
-      <article className="card" aria-label="Invitación a la inauguración">
-        <div className="card__fondo" aria-hidden="true" />
-        <Poster datos={datos} />
+    <main className={enResumen ? 'stage stage--resumen' : 'stage'}>
+      <article
+        className="card"
+        aria-label={
+          enResumen ? 'Lo que construimos juntos este 2026' : 'Invitación a la inauguración'
+        }
+      >
+        <div
+          className={enResumen ? 'card__fondo card__fondo--resumen' : 'card__fondo'}
+          aria-hidden="true"
+        />
+        <div className="vista" key={vista} ref={pantalla} tabIndex={-1}>
+          {enResumen ? (
+            <Resumen datos={datos} />
+          ) : (
+            <Poster datos={datos} alCelebrar={alCelebrar} />
+          )}
+        </div>
       </article>
     </main>
   )
