@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Poster } from './components/Poster'
 import { Resumen } from './components/Resumen'
 import { Ceremonia } from './components/Ceremonia'
+import { MarcaAgua } from './components/MarcaAgua'
 import { resolverInvitacion } from './config/invitacion'
 import { celebrar } from './lib/confeti'
 
@@ -51,11 +52,14 @@ export default function App() {
 
   return (
     <main className={conFondoResumen ? 'stage stage--resumen' : 'stage'}>
+      <MarcaAgua texto={datos.marca.nombre} />
       <article className="card" aria-label={ETIQUETAS[vista]}>
         <div
           className={conFondoResumen ? 'card__fondo card__fondo--resumen' : 'card__fondo'}
           aria-hidden="true"
-        />
+        >
+          <MarcaAgua texto={datos.marca.nombre} />
+        </div>
         <div className="vista" key={vista} ref={pantalla} tabIndex={-1}>
           {vista === 'resumen' && <Resumen datos={datos} alContinuar={alContinuar} />}
           {vista === 'ceremonia' && <Ceremonia datos={datos} />}

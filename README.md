@@ -88,7 +88,7 @@ Sin tocar código también se puede personalizar desde la URL:
 
 - `public/logo-tintaya.png` — logotipo (fondo transparente).
 - `public/sede-tintaya.png` — fachada de la nueva sede (fondo integrado con transparencia).
-- `public/patron-t.png` — patrón tenue del monograma usado en el fondo.
+- Marca de agua vertical «TINTAYA» — generada con texto en `src/components/MarcaAgua.tsx` y estilos en `src/index.css`.
 
 ## Comandos
 

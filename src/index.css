@@ -63,6 +63,34 @@ img {
   height: auto;
 }
 
+/* ---------- Marca de agua: TINTAYA en vertical ---------- */
+
+.marca-agua {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  color: var(--petroleo);
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
+  mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
+}
+
+.marca-agua__columna {
+  flex: none;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--fuente-base);
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 /* ---------- Escenario ---------- */
 
 .stage {
@@ -81,24 +109,18 @@ img {
     linear-gradient(#f7fafc, #f7fafc);
 }
 
-.stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/patron-t.png') repeat -6% -2%;
-  background-size: min(42vw, 202px) auto;
+.stage > .marca-agua {
+  gap: 0.85em;
+  font-size: min(11.5vw, 54px);
   opacity: 0.06;
-  -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
-  mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
-  pointer-events: none;
 }
 
 .stage--resumen {
   background: var(--fondo-resumen);
 }
 
-.stage--resumen::before {
-  background-size: min(64vw, 300px) auto;
+.stage--resumen > .marca-agua {
+  font-size: min(17vw, 80px);
   opacity: 0.3;
   -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.8) 12%, rgba(0, 0, 0, 0) 34%);
   mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.8) 12%, rgba(0, 0, 0, 0) 34%);
@@ -684,9 +706,9 @@ img {
     background: radial-gradient(95% 78% at 50% -12%, #37708f 0%, #1e4a66 46%, #0f2739 100%);
   }
 
-  .stage::before {
-    background-size: 30vmin auto;
-    background-position: -3vmin -4vmin;
+  .stage > .marca-agua,
+  .stage--resumen > .marca-agua {
+    font-size: 8.5vmin;
     opacity: 0.09;
     -webkit-mask-image: radial-gradient(62% 62% at 50% 50%, rgba(0, 0, 0, 0) 0%, #000 100%);
     mask-image: radial-gradient(62% 62% at 50% 50%, rgba(0, 0, 0, 0) 0%, #000 100%);
@@ -717,23 +739,18 @@ img {
       linear-gradient(#f7fafc, #f7fafc);
   }
 
-  .card__fondo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: url('/patron-t.png') repeat -6% -2%;
-    background-size: 42cqw auto;
+  .card__fondo > .marca-agua {
+    gap: 0.85em;
+    font-size: 15cqw;
     opacity: 0.075;
-    -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
-    mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
   }
 
   .card__fondo--resumen {
     background: var(--fondo-resumen);
   }
 
-  .card__fondo--resumen::after {
-    background-size: 64cqw auto;
+  .card__fondo--resumen > .marca-agua {
+    font-size: 22cqw;
     opacity: 0.3;
     -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.8) 12%, rgba(0, 0, 0, 0) 34%);
     mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.8) 12%, rgba(0, 0, 0, 0) 34%);
