@@ -69,26 +69,27 @@ img {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: stretch;
   overflow: hidden;
   color: var(--petroleo);
-  pointer-events: none;
-  user-select: none;
-  -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
-  mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.72) 9%, rgba(0, 0, 0, 0) 26%);
-}
-
-.marca-agua__columna {
-  flex: none;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
   font-family: var(--fuente-base);
-  font-size: 1em;
   font-weight: 700;
-  letter-spacing: 0.16em;
   line-height: 1;
   text-transform: uppercase;
-  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 15%, rgba(0, 0, 0, 0) 36%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 15%, rgba(0, 0, 0, 0) 36%);
+}
+
+.marca-agua__palabra {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 0.5em;
+}
+
+.marca-agua__letra {
+  display: block;
 }
 
 /* ---------- Escenario ---------- */
@@ -110,8 +111,7 @@ img {
 }
 
 .stage > .marca-agua {
-  gap: 0.85em;
-  font-size: min(11.5vw, 54px);
+  font-size: min(12vw, 54px, 9.5vh);
   opacity: 0.06;
 }
 
@@ -120,10 +120,10 @@ img {
 }
 
 .stage--resumen > .marca-agua {
-  font-size: min(17vw, 80px);
+  font-size: min(17vw, 80px, 12vh);
   opacity: 0.3;
-  -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.8) 12%, rgba(0, 0, 0, 0) 34%);
-  mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.8) 12%, rgba(0, 0, 0, 0) 34%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
 }
 
 /* ---------- Tarjeta / invitación ---------- */
@@ -708,10 +708,10 @@ img {
 
   .stage > .marca-agua,
   .stage--resumen > .marca-agua {
-    font-size: 8.5vmin;
+    font-size: 9vmin;
     opacity: 0.09;
-    -webkit-mask-image: radial-gradient(62% 62% at 50% 50%, rgba(0, 0, 0, 0) 0%, #000 100%);
-    mask-image: radial-gradient(62% 62% at 50% 50%, rgba(0, 0, 0, 0) 0%, #000 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 12%, rgba(0, 0, 0, 0) 30%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 12%, rgba(0, 0, 0, 0) 30%);
   }
 
   .card {
@@ -740,8 +740,7 @@ img {
   }
 
   .card__fondo > .marca-agua {
-    gap: 0.85em;
-    font-size: 15cqw;
+    font-size: 14cqw;
     opacity: 0.075;
   }
 
@@ -750,10 +749,10 @@ img {
   }
 
   .card__fondo--resumen > .marca-agua {
-    font-size: 22cqw;
+    font-size: 21cqw;
     opacity: 0.3;
-    -webkit-mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.8) 12%, rgba(0, 0, 0, 0) 34%);
-    mask-image: linear-gradient(97deg, #000 0%, rgba(0, 0, 0, 0.8) 12%, rgba(0, 0, 0, 0) 34%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
   }
 
   .poster,
