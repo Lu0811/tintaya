@@ -17,6 +17,28 @@ export interface DatosResumen {
   boton: string
 }
 
+export interface DatoCeremonia {
+  etiqueta: string
+  valor: string
+}
+
+export interface DatosCeremonia {
+  antetitulo: string
+  tituloPre: string
+  titulo: string
+  subtitulo: string[]
+  fecha: DatoCeremonia
+  hora: DatoCeremonia
+  lugar: DatoCeremonia
+  gracias: string
+  lema: {
+    antes: string
+    marca: string
+    despues: string
+  }
+  boton: string
+}
+
 export interface DatosWhatsapp {
   /** Número con código de país, solo dígitos (ej. 51987654321). Si queda vacío, WhatsApp abre el selector de contactos. */
   numero: string
@@ -43,6 +65,7 @@ export interface DatosInvitacion {
   }
   boton: string
   resumen: DatosResumen
+  ceremonia: DatosCeremonia
   whatsapp: DatosWhatsapp
 }
 
@@ -83,6 +106,18 @@ export const INVITACION: DatosInvitacion = {
       valor: 'VIDRIO TEMPLADO',
     },
     boton: 'Un nueva sede',
+  },
+  ceremonia: {
+    antetitulo: 'ESTÁS INVITADO',
+    tituloPre: 'CEREMONIA DE',
+    titulo: 'INAUGURACIÓN',
+    subtitulo: ['Acompáñanos a celebrar', 'nuestra nueva sede'],
+    fecha: { etiqueta: 'FECHA', valor: 'Sábado 09 de enero' },
+    hora: { etiqueta: 'HORA', valor: '4:00 PM.' },
+    lugar: { etiqueta: 'LUGAR', valor: 'Calle Dos de Mayo N°709' },
+    gracias: 'Gracias por ser parte de nuestra historia',
+    lema: { antes: 'Si es', marca: 'TINTAYA', despues: 'es calidad' },
+    boton: 'Confirmar asistencia',
   },
   whatsapp: {
     numero: '',

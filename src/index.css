@@ -488,6 +488,193 @@ img {
   outline-offset: 0.9cqw;
 }
 
+/* ---------- Ceremonia: estás invitado ---------- */
+
+.ceremonia {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5cqw;
+  text-align: center;
+}
+
+.ceremonia__marca {
+  display: flex;
+  justify-content: center;
+}
+
+.ceremonia__logo {
+  width: auto;
+  height: 18.6cqw;
+}
+
+.ceremonia__antetitulo {
+  margin-top: 6.75cqw;
+  color: var(--azul-titulo);
+  font-size: 3.7cqw;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: scaleX(0.957);
+}
+
+.ceremonia__pre {
+  margin-top: 3.5cqw;
+  color: var(--pizarra);
+  font-size: 6.35cqw;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: scaleX(0.943);
+}
+
+.ceremonia__titulo {
+  margin-top: 0.77cqw;
+  color: var(--pizarra);
+  font-family: var(--fuente-display);
+  font-size: 12.05cqw;
+  font-weight: 400;
+  letter-spacing: 0.057em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.ceremonia__subtitulo {
+  display: flex;
+  flex-direction: column;
+  margin-top: 3.29cqw;
+  color: var(--azul-neutro);
+  font-size: 3.76cqw;
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  line-height: 1.23;
+}
+
+.ceremonia__subtitulo span {
+  transform: scaleX(0.943);
+}
+
+.ceremonia__linea {
+  width: 73.4cqw;
+  height: 0;
+  margin: 3.78cqw 0 0;
+  border: 0;
+  border-top: 0.3cqw solid var(--azul-titulo);
+}
+
+.ceremonia__datos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4.4cqw 0 0;
+  padding: 0;
+}
+
+.ceremonia__dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ceremonia__dato + .ceremonia__dato {
+  margin-top: 4.83cqw;
+}
+
+.ceremonia__datos + .ceremonia__linea {
+  margin-top: 5.67cqw;
+}
+
+.ceremonia__etiqueta {
+  color: var(--celeste);
+  font-size: 3.65cqw;
+  font-weight: 700;
+  letter-spacing: 0.006em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: scaleX(0.975);
+}
+
+.ceremonia__valor {
+  margin: 0.62cqw 0 0;
+  color: var(--azul-neutro);
+  font-size: 3.69cqw;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+  line-height: 1;
+  transform: scaleX(0.971);
+}
+
+.ceremonia__gracias {
+  margin-top: 4.42cqw;
+  color: var(--azul-neutro);
+  font-size: 3.7cqw;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+  line-height: 1;
+  transform: scaleX(0.954);
+}
+
+.ceremonia__lema {
+  margin-top: 4.0cqw;
+  color: var(--azul-titulo);
+  font-size: 3.85cqw;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+  line-height: 1;
+  transform: scaleX(0.919);
+}
+
+.ceremonia__lema strong {
+  font-weight: 700;
+}
+
+.ceremonia__boton {
+  display: grid;
+  place-items: center;
+  width: 44cqw;
+  height: 14.75cqw;
+  margin-top: 8.16cqw;
+  padding: 0 2cqw;
+  border: 0;
+  border-radius: 3.3cqw;
+  background: var(--vino);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 3.8cqw;
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ceremonia__boton span {
+  transform: scaleX(0.925);
+}
+
+.ceremonia__boton:hover {
+  background: var(--vino-noche);
+}
+
+.ceremonia__boton:active {
+  transform: scale(0.985);
+}
+
+.ceremonia__boton:focus-visible {
+  outline: 0.55cqw solid var(--petroleo);
+  outline-offset: 0.9cqw;
+}
+
 /* ---------- Escritorio: invitación enmarcada ---------- */
 
 @media (min-width: 760px) and (min-height: 560px) {
@@ -553,9 +740,14 @@ img {
   }
 
   .poster,
-  .recap {
+  .recap,
+  .ceremonia {
     justify-content: flex-start;
     padding: 14.7cqw 5cqw 12.5cqw;
+  }
+
+  .ceremonia {
+    padding-top: 14.25cqw;
   }
 }
 
@@ -565,7 +757,8 @@ img {
   }
 
   .poster__boton,
-  .recap__boton {
+  .recap__boton,
+  .ceremonia__boton {
     transition: none;
   }
 }

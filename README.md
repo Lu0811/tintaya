@@ -28,9 +28,36 @@ export const INVITACION: DatosInvitacion = {
 
 Cambia `invitado.nombre` y `invitado.empresa` y guarda: la vista se actualiza sola. Los textos largos se acomodan solos (el nombre y la empresa pueden ocupar dos líneas).
 
+## Recorrido de la invitación
+
+1. **Portada** — «Celebremos juntos» lanza el confeti y avanza.
+2. **Resumen** — «Lo que construimos juntos este 2026» con las cifras del invitado; el botón «Un nueva sede» avanza.
+3. **Ceremonia** — fecha, hora y lugar de la inauguración; el botón «Confirmar asistencia» abre WhatsApp.
+
+## Página 3: ceremonia de inauguración
+
+Los textos de la tercera página se editan en `INVITACION.ceremonia`:
+
+```ts
+ceremonia: {
+  antetitulo: 'ESTÁS INVITADO',
+  tituloPre: 'CEREMONIA DE',
+  titulo: 'INAUGURACIÓN',
+  subtitulo: ['Acompáñanos a celebrar', 'nuestra nueva sede'],
+  fecha: { etiqueta: 'FECHA', valor: 'Sábado 09 de enero' },
+  hora: { etiqueta: 'HORA', valor: '4:00 PM.' },
+  lugar: { etiqueta: 'LUGAR', valor: 'Calle Dos de Mayo N°709' },
+  gracias: 'Gracias por ser parte de nuestra historia',
+  lema: { antes: 'Si es', marca: 'TINTAYA', despues: 'es calidad' },
+  boton: 'Confirmar asistencia',
+},
+```
+
+`subtitulo` acepta una o dos líneas. En `lema`, la palabra `marca` se muestra en negrita.
+
 ## Botón final: mensaje por WhatsApp
 
-El botón del resumen («Un nueva sede») abre WhatsApp con un mensaje ya escrito. Se configura en `INVITACION.whatsapp`:
+El botón «Confirmar asistencia» de la ceremonia abre WhatsApp con un mensaje ya escrito. Se configura en `INVITACION.whatsapp`:
 
 ```ts
 whatsapp: {

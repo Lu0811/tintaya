@@ -1,10 +1,11 @@
-import { enlaceWhatsapp, type DatosInvitacion } from '../config/invitacion'
+import type { DatosInvitacion } from '../config/invitacion'
 
 interface Props {
   datos: DatosInvitacion
+  alContinuar: () => void
 }
 
-export function Resumen({ datos }: Props) {
+export function Resumen({ datos, alContinuar }: Props) {
   const { marca, invitado, resumen } = datos
 
   return (
@@ -47,15 +48,9 @@ export function Resumen({ datos }: Props) {
       <p className="recap__favorito">{resumen.favorito.etiqueta}</p>
       <p className="recap__producto">{resumen.favorito.valor}</p>
 
-      <a
-        className="recap__boton"
-        href={enlaceWhatsapp(datos)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${resumen.boton} — enviar mensaje por WhatsApp`}
-      >
+      <button type="button" className="recap__boton" onClick={alContinuar}>
         {resumen.boton}
-      </a>
+      </button>
     </div>
   )
 }
