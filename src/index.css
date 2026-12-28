@@ -119,12 +119,6 @@ img {
   background: var(--fondo-resumen);
 }
 
-.stage--resumen > .marca-agua {
-  opacity: 0.3;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
-  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
-}
-
 /* ---------- Tarjeta / invitación ---------- */
 
 .card {
@@ -705,8 +699,7 @@ img {
     background: radial-gradient(95% 78% at 50% -12%, #37708f 0%, #1e4a66 46%, #0f2739 100%);
   }
 
-  .stage > .marca-agua,
-  .stage--resumen > .marca-agua {
+  .stage > .marca-agua {
     opacity: 0.09;
     -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 12%, rgba(0, 0, 0, 0) 30%);
     mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 12%, rgba(0, 0, 0, 0) 30%);
@@ -743,12 +736,6 @@ img {
 
   .card__fondo--resumen {
     background: var(--fondo-resumen);
-  }
-
-  .card__fondo--resumen > .marca-agua {
-    opacity: 0.3;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
-    mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
   }
 
   .poster,
