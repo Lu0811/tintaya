@@ -13,6 +13,9 @@ interface Invitado {
 
 const listado: Record<string, Invitado> = invitados
 
+// Compatibilidad con los enlaces de prueba que ya fueron compartidos.
+const idsAnteriores: Record<string, string> = { '001': '86db59', '002': '9598f7' }
+
 export interface DatoResumen {
   valor: string
   etiqueta: string
@@ -156,7 +159,12 @@ export function enlaceWhatsapp(datos: DatosInvitacion): string {
 }
 
 export function resolverInvitacion(params: URLSearchParams): DatosInvitacion | null {
-  const id = params.get('id') ?? ''
+  const entradas = Array.from(params.entries())
+  const codigoCorto = entradas.length === 1 && entradas[0][1] === '' ? entradas[0][0] : ''
+  const solicitado = params.get('id') ?? codigoCorto
+  const id = Object.prototype.hasOwnProperty.call(idsAnteriores, solicitado)
+    ? idsAnteriores[solicitado]
+    : solicitado
   // Solo se admiten IDs presentes en el JSON; la URL no modifica nombres ni cupos.
   const cliente = Object.prototype.hasOwnProperty.call(listado, id) ? listado[id] : null
   if (!cliente || !cliente.nombre.trim() || !Number.isInteger(cliente.personas) || cliente.personas < 1) return null

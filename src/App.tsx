@@ -149,7 +149,7 @@ export default function App() {
         <section className="aviso-enlace" aria-labelledby="titulo-enlace">
           <img src={`${import.meta.env.BASE_URL}logo-tintaya.png`} alt="TINTAYA Vidrios y Aluminios" width={140} />
           <h1 id="titulo-enlace">Tu invitación es personal</h1>
-          <p>{new URLSearchParams(window.location.search).has('id')
+          <p>{window.location.search.length > 1
             ? 'No encontramos esta invitación. Revisa que el enlace esté completo o solicita uno nuevo.'
             : 'Abre el enlace personalizado que recibiste para ver tu invitación y tus pases.'}</p>
           <a href="https://wa.me/51940208029?text=Hola%2C%20quisiera%20consultar%20mi%20enlace%20de%20invitaci%C3%B3n%20a%20la%20nueva%20sede." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
