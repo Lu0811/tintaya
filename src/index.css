@@ -83,13 +83,13 @@ img {
 
 .marca-agua__palabra {
   position: absolute;
-  top: 50%;
-  left: 0;
-  writing-mode: vertical-rl;
-  transform: translateY(-50%) rotate(180deg);
-  font-size: 21.5vh;
-  font-size: 21.5cqh;
+  top: 100%;
+  left: -0.165em;
+  transform: translateY(-0.35cqh) rotate(-90deg);
+  transform-origin: 0 0;
+  font-size: calc(99.4cqh / 5.053);
   letter-spacing: 0.1em;
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -155,52 +155,6 @@ img {
     opacity: 1;
     transform: none;
   }
-}
-
-.boton-atras {
-  position: absolute;
-  z-index: 3;
-  top: calc(env(safe-area-inset-top, 0px) + 3.2cqw);
-  left: 4.2cqw;
-  display: inline-flex;
-  align-items: center;
-  gap: 1.1cqw;
-  min-height: 11.4cqw;
-  padding: 0 3.6cqw 0 2.6cqw;
-  border: 0.28cqw solid rgba(45, 95, 122, 0.22);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 1.2cqw 2.6cqw -1.2cqw rgba(28, 70, 97, 0.42);
-  color: var(--azul-titulo);
-  font-family: inherit;
-  font-size: clamp(12px, 3.15cqw, 15px);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  cursor: pointer;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.boton-atras__icono {
-  width: 4.4cqw;
-  height: 4.4cqw;
-  flex: none;
-}
-
-.boton-atras:hover {
-  background: rgba(255, 255, 255, 0.98);
-}
-
-.boton-atras:active {
-  transform: scale(0.96);
-}
-
-.boton-atras:focus-visible {
-  outline: 0.55cqw solid var(--petroleo);
-  outline-offset: 0.9cqw;
 }
 
 .poster {

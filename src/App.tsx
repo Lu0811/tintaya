@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Poster } from './components/Poster'
 import { Resumen } from './components/Resumen'
 import { Ceremonia } from './components/Ceremonia'
-import { BotonAtras } from './components/BotonAtras'
 import { MarcaAgua } from './components/MarcaAgua'
 import { resolverInvitacion } from './config/invitacion'
 import { celebrar } from './lib/confeti'
@@ -159,7 +158,6 @@ export default function App() {
           onPointerUp={alLevantarDedo}
           onPointerCancel={alCancelarGesto}
         >
-          {vista !== 'portada' && <BotonAtras alAtras={retroceder} />}
           {vista === 'resumen' && <Resumen datos={datos} alContinuar={alContinuar} />}
           {vista === 'ceremonia' && <Ceremonia datos={datos} />}
           {vista === 'portada' && <Poster datos={datos} alCelebrar={alCelebrar} />}
