@@ -219,6 +219,16 @@ img {
   animation-delay: 0.66s;
 }
 
+.vista--cambio {
+  animation-duration: 0.26s;
+}
+
+.vista--cambio :is(.poster, .recap, .ceremonia) > *,
+.vista--cambio :is(.poster, .recap, .ceremonia) > header,
+.vista--cambio .poster > .poster__foto {
+  animation: none;
+}
+
 @keyframes pieza-aparece {
   from {
     opacity: 0;

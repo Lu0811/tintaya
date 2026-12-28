@@ -33,6 +33,7 @@ export default function App() {
     [],
   )
   const [vista, setVista] = useState<Vista>(() => vistaDeEstado(window.history.state))
+  const [entradaInicial, setEntradaInicial] = useState(true)
   const pantalla = useRef<HTMLDivElement>(null)
   const temporizador = useRef<number | null>(null)
   const vistaInicial = useRef(true)
@@ -62,6 +63,7 @@ export default function App() {
       if (paso > 0) retrocesosDisponibles.current += 1
       if (temporizador.current !== null) window.clearTimeout(temporizador.current)
       vistaActual.current = siguiente
+      setEntradaInicial(false)
       setVista(siguiente)
     }
 
@@ -81,6 +83,7 @@ export default function App() {
   const irA = useCallback((destino: Vista) => {
     window.history.pushState({ vista: destino }, '')
     retrocesosDisponibles.current += 1
+    setEntradaInicial(false)
     setVista(destino)
   }, [])
 
@@ -92,6 +95,7 @@ export default function App() {
     const anterior = VISTA_ANTERIOR[vista]
     if (anterior === vista) return
     window.history.replaceState({ vista: anterior }, '')
+    setEntradaInicial(false)
     setVista(anterior)
   }, [vista])
 
@@ -150,7 +154,7 @@ export default function App() {
           <MarcaAgua texto={datos.marca.nombre} />
         </div>
         <div
-          className="vista"
+          className={entradaInicial ? 'vista' : 'vista vista--cambio'}
           key={vista}
           ref={pantalla}
           tabIndex={-1}
