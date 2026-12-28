@@ -1,68 +1,908 @@
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  --petroleo: #2d5f7a;
+  --petroleo-profundo: #1c4661;
+  --tinta: #1d4665;
+  --pizarra: #5f8c9c;
+  --azulado: #2b5876;
+  --vino: #7a181e;
+  --vino-noche: #611219;
+  --papel: #f8fbfd;
+  --blanco: #ffffff;
+  --hielo: #e2edf3;
+  --azul-titulo: #23496a;
+  --azul-tarjeta: #204c73;
+  --tinta-etiqueta: #223f59;
+  --celeste: #6ba3b8;
+  --azul-neutro: #45596c;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --fuente-base: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  --fuente-display: 'Anton', 'Arial Narrow', 'Impact', sans-serif;
 
+  --fondo-resumen:
+    radial-gradient(42% 30% at 100% 0%, rgba(197, 212, 227, 1) 0%, rgba(207, 220, 232, 0.6) 46%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(30% 22% at 0% 0%, rgba(191, 199, 210, 1) 0%, rgba(206, 214, 222, 0.55) 46%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(28% 26% at 0% 100%, rgba(194, 203, 213, 1) 0%, rgba(211, 218, 226, 0.5) 48%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(40% 30% at 100% 100%, rgba(187, 195, 206, 1) 0%, rgba(205, 212, 221, 0.55) 48%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(84% 58% at 50% 44%, #ffffff 0%, #ffffff 48%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(#fdfdfe, #fdfdfe);
+
+  color-scheme: light;
+  font-family: var(--fuente-base);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-a:hover {
-  color: #535bf2;
+
+html {
+  background: #e9f1f6;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
-  min-height: 100vh;
+  color: var(--tinta);
 }
 
-h1 {
-  font-size: 3.2em;
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Marca de agua: TINTAYA en vertical ---------- */
+
+.marca-agua {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--petroleo);
+  font-family: var(--fuente-base);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  container-type: size;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 15%, rgba(0, 0, 0, 0) 36%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 15%, rgba(0, 0, 0, 0) 36%);
+  animation: marca-entra 1.4s ease-out backwards;
+}
+
+@keyframes marca-entra {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.09;
+  }
+}
+
+.marca-agua__palabra {
+  position: absolute;
+  top: 100%;
+  left: -0.165em;
+  transform: translateY(-0.35cqh) rotate(-90deg);
+  transform-origin: 0 0;
+  font-size: calc(99.4cqh / 5.053);
+  letter-spacing: 0.1em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- Escenario ---------- */
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 44% at 100% 0%, rgba(184, 203, 219, 0.95) 0%, rgba(197, 213, 227, 0.5) 46%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(52% 40% at 0% 0%, rgba(213, 226, 236, 0.85) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(62% 44% at 0% 100%, rgba(205, 219, 231, 0.9) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(66% 46% at 100% 100%, rgba(193, 208, 221, 0.95) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(86% 58% at 58% 40%, var(--blanco) 0%, var(--blanco) 46%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(#f7fafc, #f7fafc);
+}
+
+.stage > .marca-agua {
+  opacity: 0.09;
+}
+
+.stage--resumen {
+  background: var(--fondo-resumen);
+}
+
+/* ---------- Tarjeta / invitación ---------- */
+
+.card {
+  position: relative;
+  display: flex;
+  width: min(100vw, 480px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  container-type: inline-size;
+}
+
+.card__fondo {
+  display: none;
+}
+
+.vista {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  outline: none;
+  touch-action: pan-y pinch-zoom;
+  animation: vista-entrada 0.4s ease-out backwards;
+}
+
+@keyframes vista-entrada {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Entrada: la invitación se arma pieza por pieza ---------- */
+
+:is(.poster, .recap, .ceremonia) > * {
+  animation: pieza-aparece 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+:is(.poster, .recap, .ceremonia) > header {
+  animation: logo-aparece 0.9s cubic-bezier(0.2, 0.72, 0.2, 1) backwards;
+}
+
+.poster > .poster__foto {
+  animation: foto-aparece 0.95s cubic-bezier(0.16, 0.7, 0.2, 1) backwards;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(1) {
+  animation-delay: 0.04s;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(2) {
+  animation-delay: 0.11s;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(3) {
+  animation-delay: 0.18s;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(4) {
+  animation-delay: 0.25s;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(6) {
+  animation-delay: 0.39s;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(7) {
+  animation-delay: 0.46s;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(8) {
+  animation-delay: 0.53s;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(9) {
+  animation-delay: 0.6s;
+}
+
+:is(.poster, .recap, .ceremonia) > :nth-child(n + 10) {
+  animation-delay: 0.66s;
+}
+
+.vista--cambio {
+  animation-duration: 0.26s;
+}
+
+.vista--cambio :is(.poster, .recap, .ceremonia) > *,
+.vista--cambio :is(.poster, .recap, .ceremonia) > header,
+.vista--cambio .poster > .poster__foto {
+  animation: none;
+}
+
+@keyframes pieza-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(2.2cqw);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes logo-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(1.6cqw) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes foto-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(1.8cqw) scale(1.07);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.poster {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5cqw;
+  text-align: center;
+}
+
+.poster__marca {
+  display: flex;
+  justify-content: center;
+}
+
+.poster__logo {
+  width: auto;
+  height: 18.6cqw;
+}
+
+.poster__antetitulo {
+  margin-top: 5.48cqw;
+  color: var(--azulado);
+  font-size: 3.68cqw;
+  font-weight: 300;
+  letter-spacing: 0.012em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.poster__titulo {
+  margin-top: 0.88cqw;
+  color: var(--pizarra);
+  font-family: var(--fuente-display);
+  font-size: 15.6cqw;
+  font-weight: 400;
+  letter-spacing: 0.022em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.poster__foto {
+  width: 67.6cqw;
+  margin-top: 2.2cqw;
+}
+
+.poster__foto img {
+  width: 100%;
+}
+
+.poster__invitado {
+  padding-top: 1.4cqw;
+}
+
+.poster__nombre {
+  color: var(--tinta);
+  font-size: 5.22cqw;
+  font-weight: 700;
+  letter-spacing: 0.002em;
+  line-height: 1.16;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.poster__empresa {
+  margin-top: 1.53cqw;
+  color: var(--azulado);
+  font-size: 3.16cqw;
+  font-weight: 400;
+  letter-spacing: 0.006em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.poster__linea {
+  width: 73.4cqw;
+  height: 0;
+  margin: 3.14cqw 0 0;
+  border: 0;
+  border-top: 0.22cqw solid var(--petroleo);
+  opacity: 0.92;
+}
+
+.poster__gracias {
+  margin-top: 2.56cqw;
+  color: var(--tinta);
+  font-size: 3.62cqw;
+  font-weight: 700;
+  letter-spacing: 0.004em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.poster__frase {
+  margin-top: 0.15cqw;
+  color: var(--azulado);
+  font-size: 3.5cqw;
+  font-weight: 400;
+  letter-spacing: 0.006em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.poster__boton {
+  display: grid;
+  place-items: center;
+  width: 44.4cqw;
+  height: 14.4cqw;
+  margin-top: 4.7cqw;
+  padding: 0 2cqw;
+  border: 0;
+  border-radius: 3.6cqw;
+  background: var(--vino);
+  box-shadow: 0 1.6cqw 3.2cqw -1cqw rgba(122, 24, 30, 0.38);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 3.7cqw;
+  font-weight: 400;
+  letter-spacing: 0.008em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.poster__boton:hover {
+  background: var(--vino-noche);
+  box-shadow: 0 2.2cqw 3.8cqw -1.2cqw rgba(97, 18, 25, 0.48);
+  transform: translateY(-0.35cqw);
+}
+
+.poster__boton:active {
+  transform: translateY(0.1cqw) scale(0.985);
+}
+
+.poster__boton:focus-visible {
+  outline: 0.55cqw solid var(--petroleo);
+  outline-offset: 0.9cqw;
+}
+
+/* ---------- Resumen: lo que construimos juntos ---------- */
+
+.recap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5cqw;
+  text-align: center;
+}
+
+.recap__marca {
+  display: flex;
+  justify-content: center;
+}
+
+.recap__logo {
+  width: auto;
+  height: 18.6cqw;
+}
+
+.recap__titulo {
+  margin-top: 8.94cqw;
+  color: var(--azul-titulo);
+  font-size: 3.86cqw;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transform: scaleX(0.803);
+}
+
+.recap__invitado {
+  display: flex;
+  width: 79.2cqw;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4.79cqw;
+  padding: 5.5cqw 3cqw 5.36cqw;
+  border-radius: 4cqw;
+  background: var(--azul-tarjeta);
+  color: var(--blanco);
+}
+
+.recap__nombre {
+  color: var(--blanco);
+  font-size: 4.9cqw;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.06;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.recap__empresa {
+  max-width: 46cqw;
+  margin-top: 1.39cqw;
+  color: var(--blanco);
+  font-size: 2.76cqw;
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  line-height: 1.37;
+  text-transform: uppercase;
+}
+
+.recap__mensaje {
+  margin-top: 4.23cqw;
+  color: var(--azul-neutro);
+  font-size: 3.55cqw;
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.recap__destacado {
+  margin-top: 0.55cqw;
+  color: var(--azul-titulo);
+  font-size: 3.52cqw;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.recap__datos {
+  position: relative;
+  display: flex;
+  width: 58.4cqw;
+  margin: 7.65cqw 0 0;
+  padding: 1.72cqw 0 3.46cqw;
+  list-style: none;
+}
+
+.recap__datos::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0.22cqw;
+  margin-left: -0.11cqw;
+  background: var(--azul-titulo);
+  opacity: 0.85;
+}
+
+.recap__dato {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.recap__valor {
+  color: var(--celeste);
+  font-size: 10.2cqw;
+  font-weight: 700;
+  letter-spacing: -0.008em;
+  line-height: 0.8;
+}
+
+.recap__etiqueta {
+  margin-top: 4.39cqw;
+  color: var(--tinta-etiqueta);
+  font-size: 2.64cqw;
+  font-weight: 700;
   line-height: 1.1;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.recap__detalle {
+  margin-top: 0.73cqw;
+  color: var(--azul-neutro);
+  font-size: 2.61cqw;
+  font-weight: 400;
+  line-height: 1.1;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+.recap__linea {
+  width: 73.6cqw;
+  height: 0;
+  margin: 3.77cqw 0 0;
+  border: 0;
+  border-top: 0.3cqw solid var(--azul-titulo);
+}
+
+.recap__favorito {
+  margin-top: 3.5cqw;
+  color: var(--azul-neutro);
+  font-size: 3.54cqw;
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  line-height: 1.15;
+}
+
+.recap__producto {
+  margin-top: 0.15cqw;
+  color: var(--celeste);
+  font-size: 4.55cqw;
+  font-weight: 700;
+  letter-spacing: -0.004em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.recap__boton {
+  display: grid;
+  place-items: center;
+  width: 44cqw;
+  height: 14.44cqw;
+  margin-top: 13.09cqw;
+  padding: 0 2cqw;
+  border: 0;
+  border-radius: 2.9cqw;
+  background: var(--vino);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 3.5cqw;
+  font-weight: 400;
+  letter-spacing: 0.008em;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.recap__boton:hover {
+  background: var(--vino-noche);
+}
+
+.recap__boton:active {
+  transform: scale(0.985);
+}
+
+.recap__boton:focus-visible {
+  outline: 0.55cqw solid var(--petroleo);
+  outline-offset: 0.9cqw;
+}
+
+/* ---------- Ceremonia: estás invitado ---------- */
+
+.ceremonia {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5cqw;
+  text-align: center;
+}
+
+.ceremonia__marca {
+  display: flex;
+  justify-content: center;
+}
+
+.ceremonia__logo {
+  width: auto;
+  height: 18.6cqw;
+}
+
+.ceremonia__antetitulo {
+  margin-top: 6.75cqw;
+  color: var(--azul-titulo);
+  font-size: 3.7cqw;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: scaleX(0.957);
+}
+
+.ceremonia__pre {
+  margin-top: 3.5cqw;
+  color: var(--pizarra);
+  font-size: 6.35cqw;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: scaleX(0.943);
+}
+
+.ceremonia__titulo {
+  margin-top: 0.77cqw;
+  color: var(--pizarra);
+  font-family: var(--fuente-display);
+  font-size: 12.05cqw;
+  font-weight: 400;
+  letter-spacing: 0.057em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.ceremonia__subtitulo {
+  display: flex;
+  flex-direction: column;
+  margin-top: 3.29cqw;
+  color: var(--azul-neutro);
+  font-size: 3.76cqw;
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  line-height: 1.23;
+}
+
+.ceremonia__subtitulo span {
+  transform: scaleX(0.943);
+}
+
+.ceremonia__linea {
+  width: 73.4cqw;
+  height: 0;
+  margin: 3.78cqw 0 0;
+  border: 0;
+  border-top: 0.3cqw solid var(--azul-titulo);
+}
+
+.ceremonia__datos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4.4cqw 0 0;
+  padding: 0;
+}
+
+.ceremonia__dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ceremonia__dato + .ceremonia__dato {
+  margin-top: 4.83cqw;
+}
+
+.ceremonia__datos + .ceremonia__linea {
+  margin-top: 5.67cqw;
+}
+
+.ceremonia__etiqueta {
+  color: var(--celeste);
+  font-size: 3.65cqw;
+  font-weight: 700;
+  letter-spacing: 0.006em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: scaleX(0.975);
+}
+
+.ceremonia__valor {
+  margin: 0.62cqw 0 0;
+  color: var(--azul-neutro);
+  font-size: 3.69cqw;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+  line-height: 1;
+  transform: scaleX(0.971);
+}
+
+.ceremonia__gracias {
+  margin-top: 4.42cqw;
+  color: var(--azul-neutro);
+  font-size: 3.7cqw;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+  line-height: 1;
+  transform: scaleX(0.954);
+}
+
+.ceremonia__lema {
+  margin-top: 4.0cqw;
+  color: var(--azul-titulo);
+  font-size: 3.85cqw;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+  line-height: 1;
+  transform: scaleX(0.919);
+}
+
+.ceremonia__lema strong {
+  font-weight: 700;
+}
+
+.ceremonia__boton {
+  display: grid;
+  place-items: center;
+  width: 44cqw;
+  height: 14.75cqw;
+  margin-top: 8.16cqw;
+  padding: 0 2cqw;
+  border: 0;
+  border-radius: 3.3cqw;
+  background: var(--vino);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 3.8cqw;
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ceremonia__boton span {
+  transform: scaleX(0.925);
+}
+
+.ceremonia__boton:hover {
+  background: var(--vino-noche);
+}
+
+.ceremonia__boton:active {
+  transform: scale(0.985);
+}
+
+.ceremonia__boton:focus-visible {
+  outline: 0.55cqw solid var(--petroleo);
+  outline-offset: 0.9cqw;
+}
+
+/* ---------- Escritorio: invitación enmarcada ---------- */
+
+.invitado__pases {
+  margin-top: 2cqw;
+  color: var(--tinta);
+  font-size: 3cqw;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.confirmacion__nota {
+  max-width: 72cqw;
+  margin-top: 2cqw;
+  color: var(--azul-neutro);
+  font-size: 2.6cqw;
+  line-height: 1.5;
+}
+
+.aviso-enlace {
+  max-width: 480px;
+  margin: 24px;
+  padding: 36px 28px;
+  border-radius: 24px;
+  background: var(--papel);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.aviso-enlace img { margin: 0 auto 24px; }
+.aviso-enlace h1 { font-size: 24px; line-height: 1.3; margin-bottom: 16px; }
+.aviso-enlace a { display: inline-block; margin-top: 24px; color: var(--vino); font-weight: 700; }
+
+/* Permite crecer con mensajes y nombres largos sin cortar los botones. */
+.poster, .recap, .ceremonia { padding-block: 7cqw; overflow-wrap: anywhere; }
+
+@media (min-width: 760px) and (min-height: 560px) {
+  .stage {
+    --aire: clamp(20px, 4vmin, 48px);
+    padding: var(--aire);
+    background: radial-gradient(95% 78% at 50% -12%, #37708f 0%, #1e4a66 46%, #0f2739 100%);
   }
-  a:hover {
-    color: #747bff;
+
+  .stage > .marca-agua {
+    opacity: 0.09;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 12%, rgba(0, 0, 0, 0) 30%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 12%, rgba(0, 0, 0, 0) 30%);
   }
-  button {
-    background-color: #f9f9f9;
+
+  .card {
+    width: min(430px, calc((100dvh - var(--aire) * 2) * 9 / 16));
+    min-height: min(764.45px, calc(100dvh - var(--aire) * 2));
+    height: auto;
+    overflow: hidden;
+    border-radius: 28px;
+    box-shadow:
+      0 46px 90px -30px rgba(3, 18, 30, 0.72),
+      0 12px 28px -16px rgba(3, 18, 30, 0.5),
+      0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+
+  .card__fondo {
+    display: block;
+    border-radius: inherit;
+    overflow: hidden;
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 44% at 100% 0%, rgba(184, 203, 219, 0.95) 0%, rgba(197, 213, 227, 0.5) 46%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(52% 40% at 0% 0%, rgba(213, 226, 236, 0.85) 0%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(62% 44% at 0% 100%, rgba(205, 219, 231, 0.9) 0%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(66% 46% at 100% 100%, rgba(193, 208, 221, 0.95) 0%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(86% 58% at 58% 40%, var(--blanco) 0%, var(--blanco) 46%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(#f7fafc, #f7fafc);
+  }
+
+  .card__fondo > .marca-agua {
+    opacity: 0.09;
+  }
+
+  .card__fondo--resumen {
+    background: var(--fondo-resumen);
+  }
+
+  .poster,
+  .recap,
+  .ceremonia {
+    justify-content: flex-start;
+    padding: 14.7cqw 5cqw 12.5cqw;
+  }
+
+  .ceremonia {
+    padding-top: 14.25cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vista,
+  :is(.poster, .recap, .ceremonia) > *,
+  :is(.poster, .recap, .ceremonia) > header,
+  .poster > .poster__foto,
+  .marca-agua {
+    animation: none;
+  }
+
+  .poster__boton,
+  .recap__boton,
+  .ceremonia__boton {
+    transition: none;
   }
 }
