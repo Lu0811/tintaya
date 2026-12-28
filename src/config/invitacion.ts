@@ -1,3 +1,18 @@
+import invitados from '../data/invitados.json'
+
+interface Invitado {
+  nombre: string
+  empresa?: string
+  personas: number
+  mensaje?: string
+  anios?: string
+  desde?: string
+  pedidos?: string
+  producto?: string
+}
+
+const listado: Record<string, Invitado> = invitados
+
 export interface DatoResumen {
   valor: string
   etiqueta: string
@@ -56,8 +71,11 @@ export interface DatosInvitacion {
     titulo: string
   }
   invitado: {
+    id: string
     nombre: string
     empresa: string
+    personas: number
+    mensaje: string
   }
   agradecimiento: {
     titulo: string
@@ -79,8 +97,11 @@ export const INVITACION: DatosInvitacion = {
     titulo: 'NUEVA SEDE',
   },
   invitado: {
-    nombre: 'MIGUEL ROSAS VALDIVIA',
-    empresa: 'IMPORTACIONES Y SERVICIOS SAN ISIDRO E.I.R.L.',
+    id: '',
+    nombre: '',
+    empresa: '',
+    personas: 0,
+    mensaje: '',
   },
   agradecimiento: {
     titulo: 'Gracias por confiar en nosotros',
@@ -105,7 +126,7 @@ export const INVITACION: DatosInvitacion = {
       etiqueta: 'Tu producto favorito',
       valor: 'VIDRIO TEMPLADO',
     },
-    boton: 'Un nueva sede',
+    boton: 'Una nueva sede',
   },
   ceremonia: {
     antetitulo: 'ESTÁS INVITADO',
@@ -120,7 +141,7 @@ export const INVITACION: DatosInvitacion = {
     boton: 'Confirmar asistencia',
   },
   whatsapp: {
-    numero: '',
+    numero: '51940208029',
     mensaje: 'confirmo mi asistencia a la inauguración de la nueva sede.',
   },
 }
@@ -129,50 +150,42 @@ export function enlaceWhatsapp(datos: DatosInvitacion): string {
   const numero = datos.whatsapp.numero.replace(/\D/g, '')
   const nombre = datos.invitado.nombre.trim()
   const texto = [nombre, datos.whatsapp.mensaje.trim()].filter(Boolean).join(' ')
-  const mensaje = `Yo ${texto}`.trim()
+  const cantidad = datos.invitado.personas
+  const mensaje = `Yo ${texto} Invitación ${datos.invitado.id}, para ${cantidad} ${cantidad === 1 ? 'persona' : 'personas'} en total (incluyéndome).`
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`
 }
 
-const limpiar = (valor: string | null, max: number) => {
-  const texto = valor?.replace(/\s+/g, ' ').trim() ?? ''
-  return texto.length > 0 ? texto.slice(0, max) : null
-}
-
-const soloDigitos = (valor: string | null, max: number) => {
-  const digitos = valor?.replace(/\D/g, '') ?? ''
-  return digitos.length > 0 ? digitos.slice(0, max) : null
-}
-
-export function resolverInvitacion(params: URLSearchParams): DatosInvitacion {
-  const nombre = limpiar(params.get('nombre'), 60)
-  const empresa = limpiar(params.get('empresa'), 80)
-  const anios = soloDigitos(params.get('anios'), 3)
-  const desde = soloDigitos(params.get('desde'), 4)
-  const pedidos = soloDigitos(params.get('pedidos'), 5)
-  const producto = limpiar(params.get('producto'), 40)
+export function resolverInvitacion(params: URLSearchParams): DatosInvitacion | null {
+  const id = params.get('id') ?? ''
+  // Solo se admiten IDs presentes en el JSON; la URL no modifica nombres ni cupos.
+  const cliente = Object.prototype.hasOwnProperty.call(listado, id) ? listado[id] : null
+  if (!cliente || !cliente.nombre.trim() || !Number.isInteger(cliente.personas) || cliente.personas < 1) return null
 
   const resumen = INVITACION.resumen
 
   return {
     ...INVITACION,
     invitado: {
-      nombre: nombre ?? INVITACION.invitado.nombre,
-      empresa: empresa ?? INVITACION.invitado.empresa,
+      id,
+      nombre: cliente.nombre,
+      empresa: cliente.empresa ?? '',
+      personas: cliente.personas,
+      mensaje: cliente.mensaje ?? '',
     },
     resumen: {
       ...resumen,
       trayectoria: {
         ...resumen.trayectoria,
-        valor: anios ?? resumen.trayectoria.valor,
-        detalle: desde ? `Desde ${desde}` : resumen.trayectoria.detalle,
+        valor: cliente.anios ?? resumen.trayectoria.valor,
+        detalle: cliente.desde ? `Desde ${cliente.desde}` : resumen.trayectoria.detalle,
       },
       pedidos: {
         ...resumen.pedidos,
-        valor: pedidos ?? resumen.pedidos.valor,
+        valor: cliente.pedidos ?? resumen.pedidos.valor,
       },
       favorito: {
         ...resumen.favorito,
-        valor: producto ?? resumen.favorito.valor,
+        valor: cliente.producto ?? resumen.favorito.valor,
       },
     },
   }

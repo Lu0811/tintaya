@@ -13,7 +13,7 @@ export function Resumen({ datos, alContinuar }: Props) {
       <header className="recap__marca">
         <img
           className="recap__logo"
-          src="/logo-tintaya.png"
+          src={`${import.meta.env.BASE_URL}logo-tintaya.png`}
           alt={`${marca.nombre} — ${marca.rubro}`}
           width={380}
           height={344}

@@ -1,0 +1,22 @@
+{
+  "001": {
+    "nombre": "Familia Quispe",
+    "empresa": "Cliente de prueba · datos ficticios",
+    "personas": 4,
+    "mensaje": "Será una alegría compartir este nuevo comienzo con ustedes.",
+    "anios": "4",
+    "desde": "2022",
+    "pedidos": "35",
+    "producto": "VIDRIO TEMPLADO"
+  },
+  "002": {
+    "nombre": "María Fernández",
+    "empresa": "Cliente de prueba · datos ficticios",
+    "personas": 2,
+    "mensaje": "Gracias por acompañarnos. Hemos reservado un lugar especial para ti y tu acompañante.",
+    "anios": "2",
+    "desde": "2024",
+    "pedidos": "18",
+    "producto": "VENTANAS DE ALUMINIO"
+  }
+}

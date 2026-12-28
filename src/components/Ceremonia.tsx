@@ -13,7 +13,7 @@ export function Ceremonia({ datos }: Props) {
       <header className="ceremonia__marca">
         <img
           className="ceremonia__logo"
-          src="/logo-tintaya.png"
+          src={`${import.meta.env.BASE_URL}logo-tintaya.png`}
           alt={`${marca.nombre} — ${marca.rubro}`}
           width={380}
           height={344}
@@ -43,6 +43,7 @@ export function Ceremonia({ datos }: Props) {
 
       <hr className="ceremonia__linea" />
 
+      <p className="invitado__pases">{datos.invitado.nombre} · {datos.invitado.personas} {datos.invitado.personas === 1 ? 'pase' : 'pases'}</p>
       <p className="ceremonia__gracias">{ceremonia.gracias}</p>
       <p className="ceremonia__lema">
         {ceremonia.lema.antes} <strong>{ceremonia.lema.marca}</strong>{' '}
@@ -58,6 +59,7 @@ export function Ceremonia({ datos }: Props) {
       >
         <span>{ceremonia.boton}</span>
       </a>
+      <p className="confirmacion__nota">Se abrirá WhatsApp. Envía el mensaje para confirmar.</p>
     </div>
   )
 }

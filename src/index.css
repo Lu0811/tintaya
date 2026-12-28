@@ -798,6 +798,39 @@ img {
 
 /* ---------- Escritorio: invitación enmarcada ---------- */
 
+.invitado__pases {
+  margin-top: 2cqw;
+  color: var(--tinta);
+  font-size: 3cqw;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.confirmacion__nota {
+  max-width: 72cqw;
+  margin-top: 2cqw;
+  color: var(--azul-neutro);
+  font-size: 2.6cqw;
+  line-height: 1.5;
+}
+
+.aviso-enlace {
+  max-width: 480px;
+  margin: 24px;
+  padding: 36px 28px;
+  border-radius: 24px;
+  background: var(--papel);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.aviso-enlace img { margin: 0 auto 24px; }
+.aviso-enlace h1 { font-size: 24px; line-height: 1.3; margin-bottom: 16px; }
+.aviso-enlace a { display: inline-block; margin-top: 24px; color: var(--vino); font-weight: 700; }
+
+/* Permite crecer con mensajes y nombres largos sin cortar los botones. */
+.poster, .recap, .ceremonia { padding-block: 7cqw; overflow-wrap: anywhere; }
+
 @media (min-width: 760px) and (min-height: 560px) {
   .stage {
     --aire: clamp(20px, 4vmin, 48px);
@@ -813,8 +846,8 @@ img {
 
   .card {
     width: min(430px, calc((100dvh - var(--aire) * 2) * 9 / 16));
-    min-height: 0;
-    aspect-ratio: 9 / 16;
+    min-height: min(764.45px, calc(100dvh - var(--aire) * 2));
+    height: auto;
     overflow: hidden;
     border-radius: 28px;
     box-shadow:
@@ -825,6 +858,8 @@ img {
 
   .card__fondo {
     display: block;
+    border-radius: inherit;
+    overflow: hidden;
     position: absolute;
     inset: 0;
     background:

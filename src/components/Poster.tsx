@@ -21,7 +21,7 @@ export function Poster({ datos, alCelebrar }: Props) {
       <header className="poster__marca">
         <img
           className="poster__logo"
-          src="/logo-tintaya.png"
+          src={`${import.meta.env.BASE_URL}logo-tintaya.png`}
           alt={`${marca.nombre} — ${marca.rubro}`}
           width={380}
           height={344}
@@ -33,7 +33,7 @@ export function Poster({ datos, alCelebrar }: Props) {
 
       <figure className="poster__foto">
         <img
-          src="/sede-tintaya.png"
+          src={`${import.meta.env.BASE_URL}sede-tintaya.png`}
           alt={`Fachada de la nueva sede de ${marca.nombre}`}
           width={606}
           height={508}
@@ -43,12 +43,13 @@ export function Poster({ datos, alCelebrar }: Props) {
       <section className="poster__invitado" aria-label="Invitado">
         <h2 className="poster__nombre">{invitado.nombre}</h2>
         <p className="poster__empresa">{invitado.empresa}</p>
+        <p className="invitado__pases">Invitación para {invitado.personas} {invitado.personas === 1 ? 'persona' : 'personas'}</p>
       </section>
 
       <hr className="poster__linea" />
 
       <p className="poster__gracias">{agradecimiento.titulo}</p>
-      <p className="poster__frase">{agradecimiento.frase}</p>
+      <p className="poster__frase">{invitado.mensaje || agradecimiento.frase}</p>
 
       <button type="button" className="poster__boton" onClick={alPulsar}>
         {boton}
