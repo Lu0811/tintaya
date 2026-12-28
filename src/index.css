@@ -68,7 +68,6 @@ img {
 .marca-agua {
   position: absolute;
   inset: 0;
-  display: flex;
   overflow: hidden;
   color: var(--petroleo);
   font-family: var(--fuente-base);
@@ -77,19 +76,21 @@ img {
   text-transform: uppercase;
   pointer-events: none;
   user-select: none;
+  container-type: size;
   -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 15%, rgba(0, 0, 0, 0) 36%);
   mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 15%, rgba(0, 0, 0, 0) 36%);
 }
 
 .marca-agua__palabra {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-block: 0.5em;
-}
-
-.marca-agua__letra {
-  display: block;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  font-size: 21.5vh;
+  font-size: 21.5cqh;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 /* ---------- Escenario ---------- */
@@ -111,8 +112,7 @@ img {
 }
 
 .stage > .marca-agua {
-  font-size: min(12vw, 54px, 9.5vh);
-  opacity: 0.06;
+  opacity: 0.09;
 }
 
 .stage--resumen {
@@ -120,7 +120,6 @@ img {
 }
 
 .stage--resumen > .marca-agua {
-  font-size: min(17vw, 80px, 12vh);
   opacity: 0.3;
   -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
   mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
@@ -708,7 +707,6 @@ img {
 
   .stage > .marca-agua,
   .stage--resumen > .marca-agua {
-    font-size: 9vmin;
     opacity: 0.09;
     -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 12%, rgba(0, 0, 0, 0) 30%);
     mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.82) 12%, rgba(0, 0, 0, 0) 30%);
@@ -740,8 +738,7 @@ img {
   }
 
   .card__fondo > .marca-agua {
-    font-size: 14cqw;
-    opacity: 0.075;
+    opacity: 0.09;
   }
 
   .card__fondo--resumen {
@@ -749,7 +746,6 @@ img {
   }
 
   .card__fondo--resumen > .marca-agua {
-    font-size: 21cqw;
     opacity: 0.3;
     -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);
     mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0) 42%);

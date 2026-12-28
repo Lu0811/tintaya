@@ -5,13 +5,7 @@ interface Props {
 export function MarcaAgua({ texto }: Props) {
   return (
     <div className="marca-agua" aria-hidden="true">
-      <span className="marca-agua__palabra">
-        {Array.from(texto).map((letra, indice) => (
-          <span className="marca-agua__letra" key={indice}>
-            {letra}
-          </span>
-        ))}
-      </span>
+      <span className="marca-agua__palabra">{texto}</span>
     </div>
   )
 }
