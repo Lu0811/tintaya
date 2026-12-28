@@ -2,11 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Poster } from './components/Poster'
 import { Resumen } from './components/Resumen'
 import { Ceremonia } from './components/Ceremonia'
+import { BotonAtras } from './components/BotonAtras'
 import { MarcaAgua } from './components/MarcaAgua'
 import { resolverInvitacion } from './config/invitacion'
 import { celebrar } from './lib/confeti'
 
 type Vista = 'portada' | 'resumen' | 'ceremonia'
+
+const ORDEN: Vista[] = ['portada', 'resumen', 'ceremonia']
 
 const ETIQUETAS: Record<Vista, string> = {
   portada: 'Invitación a la inauguración',
@@ -14,15 +17,33 @@ const ETIQUETAS: Record<Vista, string> = {
   ceremonia: 'Ceremonia de inauguración: fecha, hora y lugar',
 }
 
+const VISTA_ANTERIOR: Record<Vista, Vista> = {
+  portada: 'portada',
+  resumen: 'portada',
+  ceremonia: 'resumen',
+}
+
+function vistaDeEstado(estado: unknown): Vista {
+  const valor = (estado as { vista?: unknown } | null)?.vista
+  return valor === 'resumen' || valor === 'ceremonia' ? valor : 'portada'
+}
+
 export default function App() {
   const datos = useMemo(
     () => resolverInvitacion(new URLSearchParams(window.location.search)),
     [],
   )
-  const [vista, setVista] = useState<Vista>('portada')
+  const [vista, setVista] = useState<Vista>(() => vistaDeEstado(window.history.state))
   const pantalla = useRef<HTMLDivElement>(null)
   const temporizador = useRef<number | null>(null)
   const vistaInicial = useRef(true)
+  const vistaActual = useRef<Vista>(vista)
+  const retrocesosDisponibles = useRef(0)
+  const gesto = useRef<{ id: number; x: number; y: number; inicio: number } | null>(null)
+
+  useEffect(() => {
+    vistaActual.current = vista
+  }, [vista])
 
   useEffect(
     () => () => {
@@ -30,6 +51,24 @@ export default function App() {
     },
     [],
   )
+
+  useEffect(() => {
+    window.history.replaceState({ vista: vistaDeEstado(window.history.state) }, '')
+
+    const alVolverDelHistorial = (evento: PopStateEvent) => {
+      const siguiente = vistaDeEstado(evento.state)
+      const anterior = vistaActual.current
+      const paso = ORDEN.indexOf(siguiente) - ORDEN.indexOf(anterior)
+      if (paso < 0) retrocesosDisponibles.current = Math.max(0, retrocesosDisponibles.current - 1)
+      if (paso > 0) retrocesosDisponibles.current += 1
+      if (temporizador.current !== null) window.clearTimeout(temporizador.current)
+      vistaActual.current = siguiente
+      setVista(siguiente)
+    }
+
+    window.addEventListener('popstate', alVolverDelHistorial)
+    return () => window.removeEventListener('popstate', alVolverDelHistorial)
+  }, [])
 
   useEffect(() => {
     if (vistaInicial.current) {
@@ -40,13 +79,64 @@ export default function App() {
     window.scrollTo(0, 0)
   }, [vista])
 
-  const alCelebrar = useCallback((origen: { x: number; y: number }) => {
-    celebrar(origen)
-    if (temporizador.current !== null) window.clearTimeout(temporizador.current)
-    temporizador.current = window.setTimeout(() => setVista('resumen'), 380)
+  const irA = useCallback((destino: Vista) => {
+    window.history.pushState({ vista: destino }, '')
+    retrocesosDisponibles.current += 1
+    setVista(destino)
   }, [])
 
-  const alContinuar = useCallback(() => setVista('ceremonia'), [])
+  const retroceder = useCallback(() => {
+    if (retrocesosDisponibles.current > 0) {
+      window.history.back()
+      return
+    }
+    const anterior = VISTA_ANTERIOR[vista]
+    if (anterior === vista) return
+    window.history.replaceState({ vista: anterior }, '')
+    setVista(anterior)
+  }, [vista])
+
+  const alCelebrar = useCallback(
+    (origen: { x: number; y: number }) => {
+      celebrar(origen)
+      if (temporizador.current !== null) window.clearTimeout(temporizador.current)
+      temporizador.current = window.setTimeout(() => irA('resumen'), 380)
+    },
+    [irA],
+  )
+
+  const alContinuar = useCallback(() => irA('ceremonia'), [irA])
+
+  const alApoyarDedo = useCallback(
+    (evento: React.PointerEvent<HTMLDivElement>) => {
+      if (evento.pointerType === 'mouse' || !evento.isPrimary || vista === 'portada') return
+      gesto.current = {
+        id: evento.pointerId,
+        x: evento.clientX,
+        y: evento.clientY,
+        inicio: performance.now(),
+      }
+    },
+    [vista],
+  )
+
+  const alLevantarDedo = useCallback(
+    (evento: React.PointerEvent<HTMLDivElement>) => {
+      const origen = gesto.current
+      if (!origen || origen.id !== evento.pointerId) return
+      gesto.current = null
+      const avanceX = evento.clientX - origen.x
+      const avanceY = evento.clientY - origen.y
+      const duracion = performance.now() - origen.inicio
+      const deslizoAtras = avanceX > 64 && avanceX > Math.abs(avanceY) * 1.6 && duracion < 800
+      if (deslizoAtras) retroceder()
+    },
+    [retroceder],
+  )
+
+  const alCancelarGesto = useCallback(() => {
+    gesto.current = null
+  }, [])
 
   const conFondoResumen = vista !== 'portada'
 
@@ -60,7 +150,16 @@ export default function App() {
         >
           <MarcaAgua texto={datos.marca.nombre} />
         </div>
-        <div className="vista" key={vista} ref={pantalla} tabIndex={-1}>
+        <div
+          className="vista"
+          key={vista}
+          ref={pantalla}
+          tabIndex={-1}
+          onPointerDown={alApoyarDedo}
+          onPointerUp={alLevantarDedo}
+          onPointerCancel={alCancelarGesto}
+        >
+          {vista !== 'portada' && <BotonAtras alAtras={retroceder} />}
           {vista === 'resumen' && <Resumen datos={datos} alContinuar={alContinuar} />}
           {vista === 'ceremonia' && <Ceremonia datos={datos} />}
           {vista === 'portada' && <Poster datos={datos} alCelebrar={alCelebrar} />}
